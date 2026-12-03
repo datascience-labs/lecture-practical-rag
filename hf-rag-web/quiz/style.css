@@ -81,3 +81,14 @@ fieldset legend{font-size:1.08rem;font-weight:700}
 @media(max-width:1000px){.toc{columns:1}}
 /* 그림별 확대(--fig-max, course.json의 [[그림 경로 높이 min하한 fit여유]]): --fig-fit이 있으면 1080px 기준 여유 높이에 맞추되 --fig-min(확대 전 크기) 아래로는 줄이지 않는다. 본문 폭이 1100px로 같아지는 1546px 이상 화면에서만. 창 높이가 1080px보다 낮으면 슬라이드 틀이 줄어든 만큼 함께 줄이고, 260px 아래로는 줄이지 않는다 */
 @media(min-width:1546px){.slide .lecture-fig img{max-height:max(max(260px,min(var(--fig-min,var(--fig-max,260px)),calc(var(--fig-min,var(--fig-max,260px)) - 1080px + 100vh))),min(var(--fig-max,260px),calc(var(--fig-fit,var(--fig-max,260px)) - 1080px + 100vh)))}}
+/* 코드 박스 보조 형식: 작은 제목 · 코드에서 옮긴 설명 · 프롬프트/문서/출력 인용 영역 · 전후 비교 나란히 */
+.concept-body .code-title{margin:12px 0 -8px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.concept-body .code-note{margin:-6px 0 10px;font-size:.84rem;line-height:1.6;color:var(--muted)}
+.concept-body pre.code-quote{white-space:pre-wrap;font:inherit;font-size:.92rem;line-height:1.7;margin:14px 0;padding:10px 16px;border-left:3px solid #b6cc8d;background:#f5f7f1;border-radius:0 9px 9px 0;color:var(--ink)}
+.concept-body .code-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.concept-body .code-pair>div{min-width:0}
+@media(max-width:1000px){.concept-body .code-pair{grid-template-columns:1fr}}
+.lab-colab{margin:0 0 14px}.lab-colab .muted{flex-basis:100%}
+.lab-hint{margin:8px 0 0}.quiz-actions>.muted{align-self:center}
+.concept-body .code-pair pre.code-quote{line-height:1.5;margin-top:0}.concept-body .code-pair .table-wrap{margin-top:0}
+.concept-body hr.sub-rule{border:0;border-top:1px solid #b9cbbf;margin:22px 0 14px}

@@ -4,7 +4,7 @@ export const h = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&a
 const box = (title, text) => `<div class="result-box"><h3>${h(title)}</h3><p>${h(text)}</p></div>`;
 const table = (headers, rows) => `<div class="table-wrap"><table><thead><tr>${headers.map(t=>`<th>${h(t)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(t=>`<td>${h(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const metric = pairs => `<div class="metric-grid">${pairs.map(([name,v])=>`<div class="metric"><small>${h(name)}</small><strong>${h(v)}</strong></div>`).join('')}</div>`;
-const MEASURED = '실측 결과 · 강사 PC (CPU · qwen3:1.7b · bge-m3)';
+const MEASURED = '미리 실행한 결과 · CPU · qwen3:1.7b · bge-m3';
 
 export const labs = {}, codeCards = {};
 export function initLabs(course) {
@@ -27,7 +27,7 @@ export function runLab(id, key, course) {
       : box('검색', '문서를 찾지 않고 LLM만으로 답했습니다.');
     if (r.route) html += box('Router 판정', `${r.route} → 이 유형에 맞는 전략으로 실행`);
     html += r.answer
-      ? box(r.refusal ? '실측 답변 (답변 거절)' : '실측 답변', r.answer.replace(/\*\*/g, ''))
+      ? box(r.refusal ? '미리 실행한 답변 (답변 거절)' : '미리 실행한 답변', r.answer.replace(/\*\*/g, ''))
       : box('답변', '이 전략은 검색 단계만 측정했습니다 (답변 생성 없음).');
     html += box('평가셋 정답', `${q.answer} · 정답 문서: ${q.relevant_documents.join(', ')}`);
     return {html, sources: r.retrieved.length ? r.retrieved : q.relevant_documents, label: MEASURED, config: key};
