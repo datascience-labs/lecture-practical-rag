@@ -12,6 +12,11 @@
   <a class="skip" href="#main">실습으로 이동</a>
   <div id="app"><p class="loading">실습 자료를 불러오고 있습니다…</p></div>
   <dialog id="source-dialog" aria-labelledby="source-title"><div class="dialog-head"><h2 id="source-title">근거 원문</h2><button id="close-source" type="button">닫기</button></div><p id="source-path" class="muted"></p><div id="source-text" class="source-text"></div></dialog>
+  <dialog id="figure-dialog" aria-labelledby="figure-title">
+    <div class="dialog-head"><h2 id="figure-title">그림 보기</h2><button id="close-figure" type="button">닫기</button></div>
+    <img class="figure-enlarged" alt="">
+    <p class="figure-caption muted"></p>
+  </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./app.js"></script>
 </body>

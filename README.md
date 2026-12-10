@@ -4,6 +4,10 @@ RAG(Retrieval-Augmented Generation) 기초부터 GraphRAG · OntoRAG · NodeRAG,
 그리고 오픈소스 VLM 기반 멀티모달 RAG(CAD 도면 검색, 현장 사진 분석)까지
 실습 중심으로 배우는 17회차 강의자료입니다. 모든 슬라이드는 [Marp](https://marp.app/) 형식의 Markdown으로 작성되어 있습니다.
 
+## 주택금융 RAG 8단계 워크숍
+
+웹 강의와 Colab 실습 자료는 [주택금융 RAG 워크숍 안내](hf-rag-web/README.md)에서 확인할 수 있습니다.
+
 ## 커리큘럼
 
 | 회차 | 파일 | 주제 |
